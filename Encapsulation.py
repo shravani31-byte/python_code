@@ -6,18 +6,18 @@ class loginSystem():
 
     def getOTP(self):
              import random
+             import time
              number = random.randint(1000,9999)
              print(number)
-             otp=int(input("Enter the otp"))
-             import time
-            
-             if time.sleep(3.0):
-                print("Times up cannot enter otp")
+             start = time.time()
+             otp = int(input("Enter the OTP: "))
+             end = time.time()
+             if end - start > 10:
+                print("Time's up! Cannot enter OTP")
+             elif otp == number:
+                print("Valid OTP")
              else:
-                if otp == number:
-                    print("Valid OTP")
-                else:
-                    print("invalid OTP")
+                print("Invalid OTP")
 
     def login(self):
         name=input("Enter your user name:") 
@@ -30,14 +30,16 @@ class loginSystem():
             else :
                 count+=1
                 print(f"Invalid credential count remaining : {3-count}")
+                if count < 3:
+                    name = input("Enter username: ")
+                    password = int(input("Enter password: "))
+
 
         choice=input("Do you want otp(y/n):")
         if choice.lower()=="y":
-            print("")
             self.getOTP()
-                 
         else:
-            print("Ok no problem")
+            print("no problem")
                     
             
 
