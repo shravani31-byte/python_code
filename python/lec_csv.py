@@ -22,3 +22,4 @@ with open("ops.csv",'a+') as f:
     for i in data:
         if (i.get('name')).lower() == 'ram':
             f.write(i.get('name')="Sham")
+
